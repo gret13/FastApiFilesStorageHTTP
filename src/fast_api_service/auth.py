@@ -1,6 +1,6 @@
 from config import setting
 from global_imports import (
-    bcrypt, status, 
+    bcrypt, status, JSONResponse,
     HTTPBasic, HTTPException, HTTPBasicCredentials,
     Depends, logging, Path
 )
@@ -22,7 +22,6 @@ def verify_user(username: str, password: str):
 def authenticate(credentials: HTTPBasicCredentials = Depends(security)):
     if not credentials:
         logger.warning(setting.MESSAGE.ERROR.NOT_CREDENTIAL)
-
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=setting.MESSAGE.ERROR.BAD_USER_PWD,
