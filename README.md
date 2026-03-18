@@ -1,7 +1,7 @@
 # FastAPI File Manager
 
 [![Python Version](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100.0-green)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.135.1-green)](https://fastapi.tiangolo.com/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Сервис для **загрузки, скачивания и удаления файлов** с поддержкой потоковой передачи, диапазонов и аутентификации пользователей.
