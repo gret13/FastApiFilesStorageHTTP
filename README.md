@@ -58,89 +58,113 @@ API будет доступно по адресу: http://IP-adress-server:18810
 Endpoints:
 
 1. Загрузка файла
+   
    POST /upload
+   
    Заголовки:
      - X-File-Path: имя файла
      - X-File-Size: размер файла в байтах
      - Аутентификация через Depends(authenticate)
    
    Пример curl:
+   ```bash
      curl -X POST "http://localhost:8000/upload" \
           -H "X-File-Path: example.txt" \
           -H "X-File-Size: 12345" \
           --data-binary "@example.txt"
+   ```
    
    Успешный ответ (файл загружен полностью):
-     {
-       "detail": "<file_hash>"
-     }
+   ```json
+   {
+      "detail": "<file_hash>"
+   }
+   ```
    
-   Ошибка: недостаточно данных
-     {
-       "detail": "File not full. 5000/12345"
-     }
-   
-   Ошибка: слишком много данных
-     {
-       "detail": "Too much data"
-     }
+   ## Ошибка
+   Недостаточно данных
+   ```json
+   {
+      "detail": "File not full. 5000/12345"
+   }
+   ```
 
-2. Скачивание файла
+3. Скачивание файла
+   
    GET /download/{file_hash}
+   
    Поддерживает Range-запросы для частичного скачивания.
    
    Пример curl:
+   ```bash
      curl -H "Range: bytes=0-1023" "/download/<file_hash>" -o part1.bin
      curl "/download/<file_hash>" -o full_file.bin
+   ```
 
    Заголовки ответа при частичном скачивании:
-     Accept-Ranges: bytes
-     Content-Length: 1024
-     Content-Range: bytes 0-1023/<file_size>
-     Content-Type: application/octet-stream
+     - Accept-Ranges: bytes
+     - Content-Length: 1024
+     - Content-Range: bytes 0-1023/<file_size>
+     - Content-Type: application/octet-stream
    
    Полный файл (без Range):
-     Accept-Ranges: bytes
-     Content-Length: <file_size>
-     Content-Type: application/octet-stream
+     - Accept-Ranges: bytes
+     - Content-Length: <file_size>
+     - Content-Type: application/octet-stream
 
-   Ошибки:
-     - Файл не найден (404)
-       {
-         "detail": "File not found"
-       }
-     - Неверный Range (416)
-       {
-         "detail": "Range not satisfiable"
-       }
-     - Некорректный Range Header (400)
-       {
-         "detail": "Invalid Range Header"
-       }
+   ## Ошибки:
+   Файл не найден (404)   
+   ```json
+   {
+      "detail": "File not found"
+   }
+   ```
+   Неверный Range (416)
+   ```json
+   {
+      "detail": "Range not satisfiable"
+   }
+   ```
+   Некорректный Range Header (400)
+   ```json
+   {
+      "detail": "Invalid Range Header"
+   }
+   ```
 
-3. Удаление файла
+5. Удаление файла
+   
    DELETE /delete/{file_hash}
+   
    Проверяет права пользователя перед удалением.
 
    Пример curl:
+   ```bash
      curl -X DELETE "/delete/<file_hash>" \
           -H "Authorization: Bearer <token>"
+   ```
 
-   Успешный ответ:
+   ## Успешный ответ
+   ```json
      {
        "status_code": 200,
        "detail": "OK"
      }
+   ```
    
-   Ошибки:
-     - Файл не существует (400)
-       {
-         "detail": "Wrong file hash"
-       }
-     - Нет прав доступа (403)
-       {
-         "detail": "Not authorized"
-       }
+   ## Ошибки:
+   Файл не существует (400)
+   ```json
+   {
+      "detail": "Wrong file hash"
+   }
+   ```
+   Нет прав доступа (403)
+   ```json
+   {
+      "detail": "Not authorized"
+   }
+   ```
 
 Лицензия:
 MIT License © 2026
